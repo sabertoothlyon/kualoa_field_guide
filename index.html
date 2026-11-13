@@ -601,9 +601,9 @@ function openMediaModal(pin, zoneName) {
 
   if (isVideo) {
     const v = document.createElement('video');
-    v.src = pin.file; v.controls = true; v.playsInline = true;
-    v.onerror = () => { slot.innerHTML = placeholder(pin.file, 'VIDEO FILE'); };
+    v.controls = true; v.playsInline = true; v.preload = 'metadata';
     slot.appendChild(v);
+    loadVideo(v, pin.file, () => { slot.innerHTML = placeholder(pin.file, 'VIDEO FILE'); });
   } else if (isImage) {
     const img = document.createElement('img');
     img.src = pin.file;
@@ -635,9 +635,9 @@ function openBTS(zone) {
 
     if (isVideo) {
       const v = document.createElement('video');
-      v.src = item.file; v.playsInline = true; v.muted = true;
-      v.onerror = () => { div.innerHTML = btsPlaceholder(item.file); };
+      v.playsInline = true; v.muted = true; v.preload = 'metadata';
       div.appendChild(v);
+      loadVideo(v, item.file, () => { div.innerHTML = btsPlaceholder(item.file); });
       const badge = document.createElement('div');
       badge.className = 'play-badge';
       badge.textContent = '\u25B6';
@@ -669,8 +669,9 @@ function openLightbox(item) {
 
   if (isVideo) {
     const v = document.createElement('video');
-    v.src = item.file; v.controls = true; v.playsInline = true; v.autoplay = true;
+    v.controls = true; v.playsInline = true; v.autoplay = true;
     lbMedia.appendChild(v);
+    loadVideo(v, item.file);
   } else {
     const img = document.createElement('img');
     img.src = item.file;
@@ -695,6 +696,36 @@ function closeModal() {
 
 function closeModalOutside(e) {
   if (e.target === document.getElementById('modal')) closeModal();
+}
+
+// ---- Robust video loading ----
+// Tries the listed file first, then common variants (extension case, .mp4/.mov swap,
+// one-L/two-L "gallimimus" spelling) so a naming mismatch doesn't break playback.
+function videoCandidates(file) {
+  const out = [];
+  const add = f => { if (!out.includes(f)) out.push(f); };
+  const m = file.match(/^(.*)\.([^.]+)$/);
+  const base = m ? m[1] : file, ext = m ? m[2] : '';
+  const bases = [base];
+  if (/galimimus/i.test(base)) bases.push(base.replace(/galimimus/i, 'gallimimus'));
+  if (/gallimimus/i.test(base)) bases.push(base.replace(/gallimimus/i, 'galimimus'));
+  const exts = [ext, ext.toLowerCase(), ext.toUpperCase(), 'mp4', 'MP4', 'mov', 'MOV', 'm4v'];
+  bases.forEach(b => exts.forEach(e => add(b + '.' + e)));
+  return out;
+}
+
+function loadVideo(v, file, onFail) {
+  const list = videoCandidates(file);
+  let i = 0;
+  const tryNext = () => {
+    if (i >= list.length) { console.warn('Video failed to load:', file, 'tried:', list); onFail && onFail(); return; }
+    v.src = list[i++];
+    v.load();
+  };
+  v.addEventListener('error', tryNext);
+  // Some browsers load the audio but can't decode the video (e.g. HEVC .MOV): treat as a failure.
+  v.addEventListener('loadedmetadata', () => { if (v.videoWidth === 0) tryNext(); });
+  tryNext();
 }
 
 function placeholder(file, label) {

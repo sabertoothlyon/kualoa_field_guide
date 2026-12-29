@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script id="ktheme-early">(function(){try{var v=localStorage.getItem('ktheme-'+location.pathname);if(v&&v!=='original')document.documentElement.setAttribute('data-ktheme',v)}catch(e){}})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -370,6 +370,29 @@
   }
   .status-item { font-size:8px; letter-spacing:2px; color:var(--kr-text); opacity:0.6; text-transform:uppercase; display:flex; align-items:center; gap:6px; }
   .status-dot { width:4px; height:4px; border-radius:50%; background:#00ff41; box-shadow:0 0 4px #00ff41; animation: dotPulse 2s ease infinite; }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Yellowtail&display=swap" rel="stylesheet">
+<style id="ktheme-css">
+#ktheme-picker{position:fixed;right:10px;bottom:10px;z-index:2147483000;display:flex;gap:6px;align-items:center;background:rgba(5,9,17,.88);border:1px solid rgba(0,212,255,.45);color:#e8f6ff;padding:6px 8px;font-family:"Share Tech Mono",monospace;font-size:12px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+#ktheme-picker select{background:#001423;color:#e8f6ff;border:1px solid rgba(0,212,255,.5);font:inherit;padding:3px}
+html[data-ktheme="vessel"] body{background:#050911!important;color:#e8f6ff!important;font-family:"Rajdhani",system-ui,sans-serif!important}
+html[data-ktheme="vessel"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147482000;background:linear-gradient(rgba(0,212,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.055) 1px,transparent 1px),repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.16) 3px 4px);background-size:44px 44px,44px 44px,100% 4px}
+html[data-ktheme="vessel"] h1,html[data-ktheme="vessel"] h2,html[data-ktheme="vessel"] h3{font-family:"Orbitron",sans-serif!important;color:#00f0ff!important;letter-spacing:.08em;text-shadow:0 0 12px rgba(0,240,255,.45)}
+html[data-ktheme="vessel"] button,html[data-ktheme="vessel"] input,html[data-ktheme="vessel"] select,html[data-ktheme="vessel"] textarea{border-color:rgba(0,212,255,.5)!important;font-family:"Share Tech Mono",monospace!important}
+html[data-ktheme="pirate"] body{background:#f3e5c3!important;color:#3b2a18!important;font-family:Georgia,serif!important}
+html[data-ktheme="pirate"] h1,html[data-ktheme="pirate"] h2,html[data-ktheme="pirate"] h3{font-family:Georgia,serif!important;color:#5a3d16!important;letter-spacing:.03em}
+html[data-ktheme="vice"] body{background:linear-gradient(160deg,#1b0533,#3d0a54 55%,#0b2a4a)!important;color:#ffe6f7!important;font-family:"Rajdhani",system-ui,sans-serif!important}
+html[data-ktheme="vice"] h1,html[data-ktheme="vice"] h2,html[data-ktheme="vice"] h3{font-family:"Yellowtail",cursive!important;color:#ff71ce!important;text-shadow:0 0 14px rgba(255,113,206,.65);letter-spacing:.02em}
+html[data-ktheme="kualoa"] body{background:#0e2a26!important;color:#eaf5ec!important}
+html[data-ktheme="kualoa"] h1,html[data-ktheme="kualoa"] h2,html[data-ktheme="kualoa"] h3{color:#f2d492!important}
+html[data-ktheme="plain"] body{background:#fff!important;color:#111!important;font-family:system-ui,sans-serif!important}
+html[data-ktheme="plain"] h1,html[data-ktheme="plain"] h2,html[data-ktheme="plain"] h3{color:#111!important;text-shadow:none!important}
+html[data-ktheme="vessel"]{ --kr-dark:#050911;--kr-panel:rgba(0,20,35,.94);--kr-text:#aee6ff;--kr-bright:#e8f6ff;--kr-green:#0a3a4a;--kr-border:rgba(0,212,255,.45);--kr-gold:#00f0ff;--kr-amber:#ffaa00;--scan-color:rgba(0,212,255,.05);--glow:0 0 8px rgba(0,240,255,.6),0 0 20px rgba(0,240,255,.2);--text-glow:0 0 6px rgba(0,240,255,.8) }
+html[data-ktheme="pirate"]{ --kr-dark:#f3e5c3;--kr-panel:#fff6dc;--kr-text:#5a4326;--kr-bright:#3b2a18;--kr-green:#e8d9ae;--kr-border:#c9a86a;--kr-gold:#8a6d1f;--kr-amber:#c25e1e;--scan-color:rgba(138,109,59,.05);--glow:none;--text-glow:none }
+html[data-ktheme="vice"]{ --kr-dark:#1b0533;--kr-panel:rgba(45,8,70,.94);--kr-text:#f3c6ff;--kr-bright:#ffe6f7;--kr-green:#3d0a54;--kr-border:rgba(255,113,206,.5);--kr-gold:#ff71ce;--kr-amber:#fffb96;--scan-color:rgba(255,113,206,.05);--glow:0 0 8px rgba(255,113,206,.6);--text-glow:0 0 6px rgba(255,113,206,.8) }
+html[data-ktheme="kualoa"]{ --kr-dark:#0e2a26;--kr-panel:#143830;--kr-text:#cfe8d6;--kr-bright:#eaf5ec;--kr-green:#1d4a3e;--kr-border:#2c5a4c;--kr-gold:#f2d492;--kr-amber:#e08a4c;--scan-color:rgba(95,214,138,.04);--glow:none;--text-glow:none }
+html[data-ktheme="plain"]{ --kr-dark:#fff;--kr-panel:#fff;--kr-text:#333;--kr-bright:#111;--kr-green:#f3f4f6;--kr-border:#ccc;--kr-gold:#92400e;--kr-amber:#b45309;--scan-color:transparent;--glow:none;--text-glow:none }
 </style>
 </head>
 <body>
@@ -747,6 +770,15 @@ function btsPlaceholder(file) {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeLightbox(); closeModal(); }
 });
+</script>
+
+<script id="ktheme-js">
+(function(){var KEY='ktheme-'+location.pathname;var cur='original';
+try{cur=localStorage.getItem(KEY)||document.documentElement.getAttribute('data-ktheme')||'original'}catch(e){}
+var wrap=document.createElement('label');wrap.id='ktheme-picker';wrap.innerHTML='THEME <select aria-label="Theme"><option value="original">Original</option><option value="vessel">Vessel Ops</option><option value="pirate">Pirate</option><option value="vice">Vice Sunset</option><option value="kualoa">Kualoa</option><option value="plain">Plain</option></select>';
+document.body.appendChild(wrap);var sel=wrap.querySelector('select');sel.value=cur;
+function apply(v){cur=v;if(v==='original')document.documentElement.removeAttribute('data-ktheme');else document.documentElement.setAttribute('data-ktheme',v);try{localStorage.setItem(KEY,v)}catch(e){}}
+sel.addEventListener('change',function(){apply(sel.value)});apply(cur);})();
 </script>
 </body>
 </html>

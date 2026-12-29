@@ -1,6 +1,6 @@
 # Kualoa Ranch — Field Guide
 
-![kualoa_field_guide](assets/cover.jpg)
+![kualoa_field_guide](assets/cover.svg)
 
 An interactive field guide and map of Kualoa Ranch.
 

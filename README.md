@@ -1,0 +1,8 @@
+# Kualoa Ranch — Field Guide
+
+An interactive field guide and map of Kualoa Ranch.
+
+- Three zones: Kaʻaʻawa, Kualoa, and Hakipuʻu
+- Location data with film-site video clips
+
+Live: https://sabertoothlyon.github.io/kualoa_field_guide/
